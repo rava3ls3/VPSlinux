@@ -24,8 +24,10 @@ jobs:
     - name: Enable SSH Server
       run: sudo systemctl start ssh && sudo systemctl enable ssh
 
-    - name: Set Default Password (Auto)
-      run: echo "runneradmin:P@ssw0rd!" | sudo chpasswd
+    - name: Create user and set password
+      run: |
+        sudo useradd -m runneradmin || true
+        echo "runneradmin:P@ssw0rd!" | sudo chpasswd
 
     - name: Allow SSH Login
       run: sudo sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config && sudo systemctl restart ssh
